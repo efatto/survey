@@ -353,6 +353,8 @@ class TestSurvey(common.SurveyCase):
         )
 
     def test_12_save_lines_replaces_previous_files(self):
+        attachments = self.env["ir.attachment"].with_context(skip_res_field_check=True)
+        attachment_domain = [("res_model", "=", "survey.user_input.line_binary")]
         self.user_input1._save_lines(
             question=self.question_multi_binary,
             answer=[
@@ -360,15 +362,22 @@ class TestSurvey(common.SurveyCase):
                 {"data": self.image_base64, "filename": "b.png"},
             ],
         )
+        line = self.user_input1.user_input_line_ids.filtered(
+            lambda r: r.question_id == self.question_multi_binary
+        )
+        self.assertEqual(attachments.search_count(attachment_domain), 2)
         self.user_input1._save_lines(
             question=self.question_multi_binary,
             answer=[{"data": self.image_base64, "filename": "c.png"}],
         )
-        line = self.user_input1.user_input_line_ids.filtered(
+        new_line = self.user_input1.user_input_line_ids.filtered(
             lambda r: r.question_id == self.question_multi_binary
         )
-        self.assertEqual(len(line), 1)
-        self.assertEqual(line.answer_binary_ids.mapped("filename"), ["c.png"])
+        self.assertEqual(new_line, line)
+        self.assertEqual(len(new_line), 1)
+        self.assertEqual(new_line.answer_binary_ids.mapped("filename"), ["c.png"])
+        # the replaced files are deleted with their attachments, not orphaned
+        self.assertEqual(attachments.search_count(attachment_domain), 1)
 
     def test_13_save_lines_replaces_previous_single_file(self):
         question_binary = self._create_binary_question()
