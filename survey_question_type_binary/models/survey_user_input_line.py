@@ -11,7 +11,11 @@ class SurveyUserInputLine(models.Model):
         selection_add=[
             ("binary", "Binary"),
             ("multi_binary", "Multi: Binary"),
-        ]
+        ],
+        ondelete={
+            "binary": "cascade",
+            "multi_binary": "cascade",
+        },
     )
     answer_binary_ids = fields.One2many(
         comodel_name="survey.user_input.line_binary",

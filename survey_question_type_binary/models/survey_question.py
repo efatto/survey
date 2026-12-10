@@ -13,7 +13,11 @@ class SurveyQuestion(models.Model):
         selection_add=[
             ("binary", "Binary"),
             ("multi_binary", "Multiple: Binary"),
-        ]
+        ],
+        ondelete={
+            "binary": "cascade",
+            "multi_binary": "cascade",
+        },
     )
     allowed_filemimetypes = fields.Char(
         help="File mime types separated by commas (E.g: image/png,image/jpeg). "
