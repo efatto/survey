@@ -73,7 +73,7 @@ class SurveyUserInputLine(models.Model):
                     )
 
     def _compute_display_name(self):
-        super()._compute_display_name()
+        res = super()._compute_display_name()
         for line in self:
             if line.answer_type == "binary" and line.answer_binary_ids:
                 line.display_name = line.answer_binary_ids.filename
@@ -81,4 +81,4 @@ class SurveyUserInputLine(models.Model):
                 line.display_name = self.env._(
                     "%(lg)s File(s)", lg=len(line.answer_binary_ids)
                 )
-        return True
+        return res
