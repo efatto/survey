@@ -24,7 +24,7 @@ class SurveyQuestion(models.Model):
         "Leave empty to allow any value.",
     )
     max_filesize = fields.Integer(
-        default="52428800",
+        default=50 * 1024 * 1024,
         help="Indicate maximum file size in bytes (Default 50MB). Leave empty "
         "to allow any value.",
     )
