@@ -74,6 +74,9 @@ class SurveyQuestion(models.Model):
         if not isinstance(answers, list | tuple):
             answers = [answers]
         answers = [answer for answer in answers if answer]
+        if any(not isinstance(answer, dict) for answer in answers):
+            errors[self.id] = self.env._("This is not a file")
+            return errors
         if self.question_type == "binary" and len(answers) > 1:
             errors[self.id] = self.env._("Only one file can be uploaded per question.")
             return errors

@@ -115,6 +115,10 @@ class TestSurvey(common.SurveyCase):
             {self.question_binary.id: "This is not a file"},
         )
         self.assertEqual(
+            self.question_binary.validate_question("This is not a file"),
+            {self.question_binary.id: "This is not a file"},
+        )
+        self.assertEqual(
             self.question_binary.validate_question({"data": self.image_base64}),
             {
                 self.question_binary.id: (
