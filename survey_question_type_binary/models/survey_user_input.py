@@ -17,6 +17,9 @@ class SurveyUserInput(models.Model):
         ORM deletes the replaced files with their attachments and the line
         keeps its id. When the page is submitted again with no file (the
         input is hidden once a file is stored) the stored files are kept.
+
+        :return: the line holding the files, the existing one when nothing was
+            uploaded this time, the new one otherwise.
         """
         if question.question_type not in ("binary", "multi_binary"):
             return super()._save_lines(

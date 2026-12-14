@@ -81,6 +81,11 @@ class SurveyQuestion(models.Model):
             errors[self.id] = self.env._("Only one file can be uploaded per question.")
             return errors
         if not answers:
+            # Core only enforces the mandatory check when respondents cannot go
+            # back; here it is also enforced when they can, because a file is
+            # not sent again by the form once it is stored: the page would be
+            # accepted without an answer and returning to it would not add one.
+            # A question whose attempt already holds files is not missing.
             if self.constr_mandatory and not self._has_stored_binary_answer():
                 errors[self.id] = self._get_binary_mandatory_error()
             return errors
