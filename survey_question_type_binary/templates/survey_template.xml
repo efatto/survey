@@ -45,6 +45,7 @@
                     type="file"
                     t-att-name="question.id"
                     t-att-data-question-type="question.question_type"
+                    t-att-data-max-filesize="question.max_filesize or None"
                     t-att-multiple="question.question_type == 'multi_binary' and 'multiple' or False"
                 />
             </t>
