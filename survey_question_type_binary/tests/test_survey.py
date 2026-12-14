@@ -120,6 +120,12 @@ class TestSurvey(common.SurveyCase):
         )
         self.assertEqual(
             self.question_binary.validate_question({"data": self.image_base64}),
+            {self.question_binary.id: "This is not a file"},
+        )
+        self.assertEqual(
+            self.question_binary.validate_question(
+                {"data": self.image_base64, "filename": "photo.png"}
+            ),
             {
                 self.question_binary.id: (
                     "Only files with application/pdf mime types are allowed."
@@ -128,7 +134,9 @@ class TestSurvey(common.SurveyCase):
         )
         self.question_binary.allowed_filemimetypes = "image/png"
         self.assertEqual(
-            self.question_binary.validate_question({"data": self.image_base64}),
+            self.question_binary.validate_question(
+                {"data": self.image_base64, "filename": "photo.png"}
+            ),
             {self.question_binary.id: f"The file cannot exceed {1 / 1024}MB in size."},
         )
 
@@ -136,7 +144,9 @@ class TestSurvey(common.SurveyCase):
         self.question_binary.max_filesize = 2097152  # Increse to 2.0MB
         self.question_binary.allowed_filemimetypes = "image/png"
         self.assertEqual(
-            self.question_binary.validate_question({"data": self.image_base64}),
+            self.question_binary.validate_question(
+                {"data": self.image_base64, "filename": "photo.png"}
+            ),
             {},
         )
         self.user_input1._save_lines(
@@ -156,10 +166,10 @@ class TestSurvey(common.SurveyCase):
         self.assertEqual(
             self.question_multi_binary.validate_question(
                 [
-                    {"data": self.image_base64},
-                    {"data": self.image_base64},
-                    {"data": self.image_base64},
-                    {"data": self.image_base64},
+                    {"data": self.image_base64, "filename": "a.png"},
+                    {"data": self.image_base64, "filename": "b.png"},
+                    {"data": self.image_base64, "filename": "c.png"},
+                    {"data": self.image_base64, "filename": "d.png"},
                 ]
             ),
             {},
