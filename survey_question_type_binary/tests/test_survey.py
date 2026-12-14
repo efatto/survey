@@ -288,8 +288,6 @@ class TestSurvey(common.SurveyCase):
             )
 
     def test_10_compute_display_name(self):
-        # covers: _compute_display_name for binary (shows filename),
-        # multi_binary (shows file count), and non-binary (uses super display_name)
         q_char = self.env["survey.question"].create(
             {
                 "title": "Char Question Display",
@@ -301,7 +299,6 @@ class TestSurvey(common.SurveyCase):
         char_line = self.user_input1.user_input_line_ids.filtered(
             lambda r: r.question_id == q_char
         )
-        # Non-binary line: both ifs in _compute_display_name short-circuit to False
         self.assertTrue(char_line.display_name)
 
         q_bin = self.env["survey.question"].create(
@@ -332,11 +329,9 @@ class TestSurvey(common.SurveyCase):
         multi_line = self.user_input1.user_input_line_ids.filtered(
             lambda r: r.question_id == self.question_multi_binary
         )
-        self.assertIn("2", multi_line.display_name)
+        self.assertEqual(multi_line.display_name, "2 File(s)")
 
     def test_11_save_lines_binary_empty_answer(self):
-        # covers: if not answer: answer = [False] branch in _save_lines
-        # and: if answer_type in (...) and answer: False in _get_line_answer_values
         q_bin = self.env["survey.question"].create(
             {
                 "title": "Empty Binary Question",
