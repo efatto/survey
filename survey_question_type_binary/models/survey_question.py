@@ -102,7 +102,6 @@ class SurveyQuestion(models.Model):
                     return errors
                 continue
             filemimetype = guess_mimetype(content)
-            answer.update({"size": len(content), "type": filemimetype})
             if allowed_mimetypes and filemimetype not in allowed_mimetypes:
                 errors[self.id] = self.env._(
                     "Only files with %(mimetypes)s mime types are allowed.",

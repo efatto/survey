@@ -76,8 +76,6 @@ publicWidget.registry.SurveyFormWidget.include({
             Array.from(input.files, async (file) => ({
                 data: (await this._readFileAsDataURL(file)).split(",")[1],
                 filename: file.name,
-                size: file.size,
-                type: file.type,
             }))
         );
     },
